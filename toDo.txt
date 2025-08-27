@@ -1,3 +1,4 @@
-[ ] - change theme from net ninja to just colours
+[X] - change theme from net ninja to just colours
+
 [ ] - check file / tabs structure from previous course (there wasn't registering and logging)
-[ ] - make the structure of files
+[ ] - make the structure of files to show tabs

@@ -3,6 +3,7 @@ import React from 'react'
 import { Stack, Tabs } from 'expo-router'
 import { StatusBar } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import { Colors as theme } from '../../constants/Colors'
 
 const DashboardLayout = () => {
 
