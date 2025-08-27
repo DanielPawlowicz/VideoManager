@@ -2,3 +2,7 @@
 
 [ ] - check file / tabs structure from previous course (there wasn't registering and logging)
 [ ] - make the structure of files to show tabs
+[ ] - youtube api key to use in app
+[ ] - searching youtube videos
+[ ] - playing youtube videos
+[ ] - playlists
