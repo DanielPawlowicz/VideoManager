@@ -1,5 +1,6 @@
 import { Slot, Stack } from "expo-router"
 import { StatusBar } from "expo-status-bar"
+import { Colors as theme } from '../../constants/Colors'
 
 export default function RootLayout() {
 

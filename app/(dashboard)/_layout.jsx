@@ -19,8 +19,8 @@ const DashboardLayout = () => {
             tabBarInactiveTintColor: theme.iconColor
         }}>
             <Tabs.Screen 
-                name="profile" 
-                options={{title: 'Profile', tabBarIcon: ({focused}) => (
+                name="Home" 
+                options={{title: 'Home', tabBarIcon: ({focused}) => (
                     <Ionicons
                         size={24}
                         name={focused ? 'person' : 'person-outline'}
@@ -29,8 +29,8 @@ const DashboardLayout = () => {
                 )}}
             />
             <Tabs.Screen 
-                name="books" 
-                options={{title: 'Books', tabBarIcon: ({focused}) => (
+                name="Search" 
+                options={{title: 'Search', tabBarIcon: ({focused}) => (
                     <Ionicons
                         size={24}
                         name={focused ? 'book' : 'book-outline'}
@@ -39,18 +39,14 @@ const DashboardLayout = () => {
                 )}}
             />
             <Tabs.Screen 
-                name="create" 
-                options={{title: 'Create', tabBarIcon: ({focused}) => (
+                name="PLaylists" 
+                options={{title: 'Playlists', tabBarIcon: ({focused}) => (
                     <Ionicons
                         size={24}
                         name={focused ? 'create' : 'create-outline'}
                         color={focused ? theme.iconColorFocused : theme.iconColor}
                     />
                 )}}
-            />
-            <Tabs.Screen 
-                name="books/[id]" 
-                options={{href: null}}
             />
         </Tabs>
     </>
