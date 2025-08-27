@@ -4,7 +4,7 @@ import { Link } from 'expo-router'
 const Home = () => {
   return (
         <View>
-            <Link></Link>
+            <Home />
         </View>    
     )
 }

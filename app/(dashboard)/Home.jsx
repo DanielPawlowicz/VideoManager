@@ -5,7 +5,7 @@ import { Colors as theme } from '../../constants/Colors'
 const Home = () => {
   return (
     <View>
-      <Text>Home</Text>
+      <Text>Home 1</Text>
     </View>
   )
 }
