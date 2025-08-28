@@ -19,11 +19,11 @@ const DashboardLayout = () => {
             tabBarInactiveTintColor: theme.iconColor
         }}>
             <Tabs.Screen 
-                name="Home" 
+                name="index" 
                 options={{title: 'Home', tabBarIcon: ({focused}) => (
                     <Ionicons
                         size={24}
-                        name={focused ? 'person' : 'person-outline'}
+                        name={focused ? 'home' : 'home-outline'}
                         color={focused ? theme.iconColorFocused : theme.iconColor}
                     />
                 )}}
@@ -33,13 +33,33 @@ const DashboardLayout = () => {
                 options={{title: 'Search', tabBarIcon: ({focused}) => (
                     <Ionicons
                         size={24}
-                        name={focused ? 'book' : 'book-outline'}
+                        name={focused ? 'search' : 'search-outline'}
                         color={focused ? theme.iconColorFocused : theme.iconColor}
                     />
                 )}}
             />
             <Tabs.Screen 
                 name="PLaylists" 
+                options={{title: 'Playlists', tabBarIcon: ({focused}) => (
+                    <MaterialCommunityIcons
+                        size={24}
+                        name={focused ? 'playlist-music' : 'playlist-music-outline'}
+                        color={focused ? theme.iconColorFocused : theme.iconColor}
+                    />
+                )}}
+            />
+            <Tabs.Screen 
+                name="Videos" 
+                options={{title: 'Playlists', tabBarIcon: ({focused}) => (
+                    <Ionicons
+                        size={24}
+                        name={focused ? 'create' : 'create-outline'}
+                        color={focused ? theme.iconColorFocused : theme.iconColor}
+                    />
+                )}}
+            />
+            <Tabs.Screen 
+                name="Files" 
                 options={{title: 'Playlists', tabBarIcon: ({focused}) => (
                     <Ionicons
                         size={24}
