@@ -1,28 +1,19 @@
 import { StyleSheet, Text, View } from 'react-native'
 import { Link } from 'expo-router'
+import ViewSafe from '../../components/ViewSafe'
+import { Colors as theme } from '../../constants/Colors'
+import { globalStyles } from '../../constants/globalStyles'
 
 const Home = () => {
   return (
-        <View>
-            <Text>Home / Index</Text>
-        </View>    
+        <ViewSafe style={[globalStyles.container]}>
+            <Text style={{color: theme.text}}>Home / Index</Text>
+        </ViewSafe>    
     )
 }
 
 export default Home
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontWeight: 'bold',
-    fontSize: 18,
-  },
-  link: {
-    marginVertical: 10,
-    borderBottomWidth: 1
-  },
+  
 })

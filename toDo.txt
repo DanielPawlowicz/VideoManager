@@ -1,8 +1,9 @@
 [X] - change theme from net ninja to just colours
 [X] - make the structure of files to show tabs
+[X] - style tabs
+[X] - check file / tabs structure from previous course (there wasn't registering and logging)
 
-[ ] - style tabs
-[ ] - check file / tabs structure from previous course (there wasn't registering and logging)
+[ ] - search bar
 [ ] - youtube api key to use in app
 [ ] - searching youtube videos
 [ ] - playing youtube videos
