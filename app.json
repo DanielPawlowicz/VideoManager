@@ -25,13 +25,9 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      [
-        "expo-router",
-        {
-          "origin": "expo"
-        }
-      ]
-    ]
+    "plugins": ["expo-router"],
+    "extra": {
+      "youtubeApiKey": "AIzaSyAvPPYd7sz2UcTUvxMD1MfaYT1i8GmWtJ8"
+    }
   }
 }
