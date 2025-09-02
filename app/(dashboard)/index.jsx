@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
+import React from 'react'
 import { Link } from 'expo-router'
 import ViewSafe from '../../components/ViewSafe'
 import { Colors as theme } from '../../constants/Colors'
