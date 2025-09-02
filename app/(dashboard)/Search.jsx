@@ -88,7 +88,12 @@ const Search = () => {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <TouchableOpacity style={styles.item}>
-            <Image source={{ uri: item.thumbnail }} style={styles.thumbnail} />
+            <View style={styles.thumbnailWrapper}>
+              <Image source={{ uri: item.thumbnail }} style={styles.thumbnail} />
+              <View style={styles.durationOverlay}>
+                <Text style={styles.durationText}>{item.duration}</Text>
+              </View>
+            </View>
             <View style={{ flex: 1, marginLeft: 10 }}>
               <Text style={{ color: "#fff", fontWeight: "bold" }} numberOfLines={2}>
                 {item.title}
@@ -96,7 +101,6 @@ const Search = () => {
               <Text style={{ color: "#aaa" }} numberOfLines={1}>
                 {item.channel}
               </Text>
-              <Text style={{ color: "#0f0" }}>{item.duration}</Text>
             </View>
           </TouchableOpacity>
         )}
@@ -114,9 +118,27 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 15,
   },
+  thumbnailWrapper: {
+    position: "relative",
+  },
   thumbnail: {
     width: 120,
     height: 70,
     borderRadius: 8,
   },
+  durationOverlay: {
+    position: "absolute",
+    bottom: 4,
+    right: 4,
+    backgroundColor: "rgba(0,0,0,0.8)",
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  durationText: {
+    color: "#fff",
+    fontSize: 12,
+    fontWeight: "600",
+  },
 });
+
