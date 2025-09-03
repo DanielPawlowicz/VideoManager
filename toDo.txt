@@ -8,3 +8,5 @@
 [ ] - searching youtube videos
 [ ] - playing youtube videos
 [ ] - playlists
+
+https://nyc1.pi.ggtyler.dev/results?search_query=hello

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, FlatList, Image, TouchableOpacity } from "react-native";
+import { StyleSheet, Text, View, FlatList, Image, TouchableOpacity, TextInput } from "react-native";
 import React, { useState } from "react";
 import { Colors as theme } from "../../constants/Colors";
 import ViewSafe from "../../components/ViewSafe";
