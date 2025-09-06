@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, FlatList, TouchableOpacity, TextInput, Image } 
 import React, { useState } from "react";
 import { Audio } from "expo-av";
 
-const API_BASE = "https://nyc1.pi.ggtyler.dev";
+const API_BASE = "https://piapi.ggtyler.dev";
 
 const Search = () => {
   const [query, setQuery] = useState("");
@@ -14,11 +14,14 @@ const handleSearch = async () => {
   if (!query.trim()) return;
 
   try {
-    const res = await fetch(`${API_BASE}/results?search_query=${encodeURIComponent(query)}`);
-    const text = await res.text();  // pobierz jako tekst
-    console.log("Piped raw response:", text.slice(0, 200)); // pierwsze 200 znaków
+    const res = await fetch(
+      `${API_BASE}/search?q=${encodeURIComponent(query)}&filter=videos`, // dodany filter
+      { headers: { Accept: "application/json" } }
+    );
 
-    const data = JSON.parse(text);
+    const data = await res.json();
+    console.log("✅ JSON response:", data);
+
     setResults(data.items || []);
   } catch (err) {
     console.error("Piped search error:", err);

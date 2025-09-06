@@ -10,3 +10,9 @@
 [ ] - playlists
 
 https://nyc1.pi.ggtyler.dev/results?search_query=hello
+
+https://invidious.nerdvpn.de/search?q=hello
+https://docs.invidious.io/api/#get-apiv1search
+
+
+https://invidious.nerdvpn.de/api/v1/search?q=hello
