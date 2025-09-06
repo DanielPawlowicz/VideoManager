@@ -1,56 +1,90 @@
-import { StyleSheet, Text, View, FlatList, TouchableOpacity, TextInput, Image } from "react-native";
-import React, { useState } from "react";
-import { Audio } from "expo-av";
+import { StyleSheet, Text, View, FlatList, TouchableOpacity, TextInput, Image, Modal, Button } from "react-native";
+import React, { useState, useEffect } from "react";
+import { Video } from "expo-av";
+import TrackPlayer from "react-native-track-player";
 
-const API_BASE = "https://piapi.ggtyler.dev";
+const API_BASE = "https://pipedapi.ducks.party";
 
 const Search = () => {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
-  const [sound, setSound] = useState(null);
+  const [videoUri, setVideoUri] = useState(null);
+  const [modalVisible, setModalVisible] = useState(false);
 
-  // 🔍 wyszukiwanie przez Piped
-const handleSearch = async () => {
-  if (!query.trim()) return;
+  // 🔹 Rejestracja serwisu TrackPlayer
+useEffect(() => {
+  const setupPlayer = async () => {
+    await TrackPlayer.setupPlayer();
+    await TrackPlayer.updateOptions({
+      stopWithApp: false,
+      capabilities: [
+        TrackPlayer.CAPABILITY_PLAY,
+        TrackPlayer.CAPABILITY_PAUSE,
+        TrackPlayer.CAPABILITY_SKIP_TO_NEXT,
+        TrackPlayer.CAPABILITY_SKIP_TO_PREVIOUS,
+      ],
+      compactCapabilities: [TrackPlayer.CAPABILITY_PLAY, TrackPlayer.CAPABILITY_PAUSE],
+    });
+  };
+  setupPlayer();
+}, []);
 
-  try {
-    const res = await fetch(
-      `${API_BASE}/search?q=${encodeURIComponent(query)}&filter=videos`, // dodany filter
-      { headers: { Accept: "application/json" } }
-    );
+  // 🔍 Wyszukiwanie filmów
+  const handleSearch = async () => {
+    if (!query.trim()) return;
+    try {
+      const res = await fetch(
+        `${API_BASE}/search?q=${encodeURIComponent(query)}&filter=videos`,
+        { headers: { Accept: "application/json" } }
+      );
+      const data = await res.json();
+      console.log("✅ JSON response:", data);
+      setResults(data.items || []);
+    } catch (err) {
+      console.error("Search error:", err);
+    }
+  };
 
-    const data = await res.json();
-    console.log("✅ JSON response:", data);
+  // ▶️ Odtwarzanie audio w tle przez TrackPlayer
+  const playAudio = async (audioUrl) => {
+    try {
+      await TrackPlayer.reset();
+      await TrackPlayer.add({
+        id: 'trackId',
+        url: audioUrl,
+        title: 'Video Audio',
+        artist: 'YouTube',
+      });
+      await TrackPlayer.play();
+    } catch (err) {
+      console.error("TrackPlayer error:", err);
+    }
+  };
 
-    setResults(data.items || []);
-  } catch (err) {
-    console.error("Piped search error:", err);
-  }
-};
-
-  // ▶️ odtwarzanie audio
-  const playVideo = async (videoId) => {
+  // ▶️ Odtwarzanie wideo w modalu (bez dźwięku)
+  const playVideoInApp = async (videoId) => {
     try {
       const res = await fetch(`${API_BASE}/streams/${videoId}`);
       const data = await res.json();
 
+      const videoUrl = data.videoStreams?.[0]?.url;
       const audioUrl = data.audioStreams?.[0]?.url;
-      if (!audioUrl) {
-        console.warn("Brak audio streamu");
+
+      if (!videoUrl) {
+        console.warn("Brak video streamu");
         return;
       }
 
-      if (sound) {
-        await sound.unloadAsync();
+      // Odtwarzanie audio w tle
+      if (audioUrl) {
+        playAudio(audioUrl);
       }
 
-      const { sound: newSound } = await Audio.Sound.createAsync(
-        { uri: audioUrl },
-        { shouldPlay: true }
-      );
-      setSound(newSound);
+      // Odtwarzanie wideo w modalu (bez audio)
+      setVideoUri(videoUrl);
+      setModalVisible(true);
     } catch (err) {
-      console.error("Piped play error:", err);
+      console.error("Video play error:", err);
     }
   };
 
@@ -59,7 +93,7 @@ const handleSearch = async () => {
       <TextInput
         value={query}
         onChangeText={setQuery}
-        placeholder="Szukaj na YouTube (Piped)"
+        placeholder="Szukaj na YouTube"
         placeholderTextColor="#888"
         style={styles.input}
       />
@@ -71,18 +105,38 @@ const handleSearch = async () => {
         data={results}
         keyExtractor={(item) => item.url}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.item} onPress={() => playVideo(item.url.split("v=")[1])}>
+          <TouchableOpacity
+            style={styles.item}
+            onPress={() => playVideoInApp(item.url.split("v=")[1])}
+          >
             <Image source={{ uri: item.thumbnail }} style={styles.thumbnail} />
             <View style={{ flex: 1, marginLeft: 10 }}>
-              <Text style={styles.title} numberOfLines={2}>
-                {item.title}
-              </Text>
+              <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
               <Text style={styles.channel}>{item.uploaderName}</Text>
               <Text style={styles.duration}>{item.duration}</Text>
             </View>
           </TouchableOpacity>
         )}
       />
+
+      {/* Modal z wideo */}
+      <Modal
+        visible={modalVisible}
+        animationType="slide"
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={{ flex: 1, backgroundColor: "#000" }}>
+          <Video
+            source={{ uri: videoUri }}
+            style={{ flex: 1 }}
+            useNativeControls
+            resizeMode="contain"
+            shouldPlay
+            isMuted={true} // wideo bez dźwięku
+          />
+          <Button title="Zamknij" onPress={() => setModalVisible(false)} />
+        </View>
+      </Modal>
     </View>
   );
 };
@@ -91,32 +145,11 @@ export default Search;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#111", padding: 16 },
-  input: {
-    backgroundColor: "#222",
-    color: "#fff",
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 8,
-  },
-  button: {
-    backgroundColor: "#ab8bff",
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 16,
-  },
+  input: { backgroundColor: "#222", color: "#fff", padding: 12, borderRadius: 8, marginBottom: 8 },
+  button: { backgroundColor: "#ab8bff", padding: 12, borderRadius: 8, marginBottom: 16 },
   buttonText: { color: "#fff", textAlign: "center", fontWeight: "bold" },
-  item: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: "#333",
-  },
-  thumbnail: {
-    width: 120,
-    height: 70,
-    borderRadius: 8,
-  },
+  item: { flexDirection: "row", alignItems: "center", paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: "#333" },
+  thumbnail: { width: 120, height: 70, borderRadius: 8 },
   title: { color: "#fff", fontWeight: "bold" },
   channel: { color: "#aaa", fontSize: 12 },
   duration: { color: "#888", fontSize: 12 },
