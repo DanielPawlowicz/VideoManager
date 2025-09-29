@@ -40,7 +40,11 @@
       "expo-router"
     ],
     "extra": {
-      "youtubeApiKey": "AIzaSyAvPPYd7sz2UcTUvxMD1MfaYT1i8GmWtJ8"
+      "youtubeApiKey": "AIzaSyAvPPYd7sz2UcTUvxMD1MfaYT1i8GmWtJ8",
+      "router": {},
+      "eas": {
+        "projectId": "dd2b143e-6b4e-4b79-b4e9-7b4fc6bf5dac"
+      }
     }
   }
 }

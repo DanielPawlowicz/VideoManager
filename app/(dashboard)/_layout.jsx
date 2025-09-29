@@ -8,7 +8,6 @@ import { Colors as theme } from '../../constants/Colors'
 const DashboardLayout = () => {
 
   return (
-    <>
         <Tabs 
             screenOptions={{headerShown: false, tabBarStyle: {
                 backgroundColor: theme.navBackground,
@@ -74,8 +73,8 @@ const DashboardLayout = () => {
                 )}}
             />
         </Tabs>
-    </>
-  )
+    )
+    
 }
 
 export default DashboardLayout

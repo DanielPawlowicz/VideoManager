@@ -1,21 +1,9 @@
-import TrackPlayer from 'react-native-track-player';
+import TrackPlayer, { Event, State, Capability } from 'react-native-track-player';
 
-export const setupTrackPlayer = async () => {
-  try {
-    await TrackPlayer.setupPlayer();
-    await TrackPlayer.updateOptions({
-      stopWithApp: false,
-      capabilities: [
-        TrackPlayer.CAPABILITY_PLAY,
-        TrackPlayer.CAPABILITY_PAUSE,
-        TrackPlayer.CAPABILITY_STOP,
-      ],
-      compactCapabilities: [
-        TrackPlayer.CAPABILITY_PLAY,
-        TrackPlayer.CAPABILITY_PAUSE,
-      ],
-    });
-  } catch (e) {
-    console.warn('TrackPlayer setup error', e);
-  }
+module.exports = async function() {
+  TrackPlayer.addEventListener(Event.RemotePlay, () => TrackPlayer.play());
+  TrackPlayer.addEventListener(Event.RemotePause, () => TrackPlayer.pause());
+  TrackPlayer.addEventListener(Event.RemoteStop, () => TrackPlayer.destroy());
+
+  // (opcjonalnie: możesz dodać obsługę innych eventów)
 };
